@@ -1,0 +1,4 @@
+build*/
+docker_build/
+justfile.local
+.kvasir_sdk
