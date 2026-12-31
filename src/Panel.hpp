@@ -28,7 +28,7 @@ struct Led {
 inline constexpr std::size_t knobs   = 3;
 inline constexpr std::size_t buttons = 5;
 
-/// Board rev 3.0 (old_bare/214_psu_hmi, read from the PCB's nets): U3 pad -> net, and pad ->
+/// Board rev 3.0 (psu_hmi_hw, read from the PCB's nets): U3 pad -> net, and pad ->
 /// LEDn from the PCA9956B data sheet, Fig 2 "Pin configuration for HTSSOP38" (md l.200: LED0..7
 /// on pads 6..13, LED8..10 on 15..17, LED11/12 on 19/20, LED13..15 on 22..24, LED16..23 on
 /// 26..33). The 2021 firmware drove knob 1, knob 2, button 1 and button 2 on the same channels.

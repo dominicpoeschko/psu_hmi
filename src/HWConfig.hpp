@@ -11,7 +11,7 @@ static constexpr auto crystalSpeed
 
 using ComBackend = uc_log::ComBackend<uc_log::Tag::User>;
 
-/// The board, psu_hmi rev 3.0 (old_bare/214_psu_hmi, KiCad): U1 ATSAMC21G17A in QFN-48, the
+/// The board, psu_hmi rev 3.0 (psu_hmi_hw, KiCad): U1 ATSAMC21G17A in QFN-48, the
 /// pin numbers below are its pads (SAM C20/C21 data sheet DS60001479M, Table 6-2, column SAM
 /// C21G).
 namespace Pin {

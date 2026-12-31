@@ -2,8 +2,8 @@
 
 Firmware of the PSU front panel: three RGB rotary encoders with push switches, five RGB push
 buttons, a piezo and a CAN port, on an **ATSAMC21G17A** (48-pin, 128 KiB flash, 16 KiB RAM),
-built on Kvasir. The board is `old_bare/214_psu_hmi` (KiCad, rev 3.0, "changed to atsamc21"
-2020-04); this is the port of its 2021 firmware `old_bare/307_psu_hmi` to the current SDK.
+built on Kvasir. The board is [psu_hmi_hw](https://github.com/dominicpoeschko/psu_hmi_hw)
+(KiCad, rev 3.0, 2020-04); this is the port of its 2021 firmware to the current SDK.
 
     just build-all            # all four variants, warning-free
     just flash release_log    # write it over J-Link
@@ -105,3 +105,7 @@ The first colour set takes the LEDs over from the panel test. Without a screen:
 - CAN checked the same day against a candleLight: 200/200 pings answered, 0 bus errors.
 - The encoder switches see 4 V while pressed (12 V divided by three), above V_DD: the pin's
   clamp takes the excess from the divider's ~6.7 k source, some 60 uA. A board matter, noted.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
