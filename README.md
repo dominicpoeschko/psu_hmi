@@ -90,7 +90,7 @@ The first colour set takes the LEDs over from the panel test. Without a screen:
 - The encoder lines use no internal pull (the board pulls them down; the 2021 code used
   pull-down, the library helpers' default pull-up would have held an open contact at ~1/3 V_DD).
 - Gone: the debug UART and its bootloader command (no C21 USART driver; RTT instead), the
-  `suntracer_pro` test packet that was copied in from another project, and the CAN echo test.
+  test packet that was copied in from another project, and the CAN echo test.
 - The ATSAMC21G17A needed a variant of chip_atsamc21 (until now E17A only): `KVASIR_ATSAMC21_MPU`
   in CMakeLists.txt.
 
