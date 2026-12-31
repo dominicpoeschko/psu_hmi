@@ -15,8 +15,9 @@ concrete.** What holds for the whole bench goes to the `kvasir-*` skill that the
 
 ## Flashing
 
-- **On no probe now** (root CLAUDE.md, "Boards and probes"; before: the network J-Link from 2026-10-03, the EDU from
-  2026-10-13). `build/` names no J-Link. Read DSU.DID before each session's first flash.
+- **On the EDU since 2026-12-29** (dominic; before: the network J-Link from 2026-10-03, the EDU from 2026-10-13, none from
+  2026-11-03). `build/` names no J-Link: `kvasir_bench.py ... --jlink EDU`. Seen that day: DSU.DID `0x11010305`, core
+  running; the unknown older build on it was replaced by `sanitize` 72a7604c the same day. Read DSU.DID before each session's first flash.
 - **The chip is an ATSAMC21G18A rev D, not a G17A** (read 2026-10-03): DSU.DID `0x11010305` (DEVSEL 0x05 = G18A in
   errata DS80000740T Table 2), NVMCTRL.PARAM `0x08031000` = 4096 pages of 64 B = 256 KB + 128 RWWEE pages (data sheet
   27.8.3), RAM readable to 0x20007FFF. The G17A image runs on it unchanged (a subset); chip_atsamc21 has no G18A
@@ -46,8 +47,13 @@ concrete.** What holds for the whole bench goes to the `kvasir-*` skill that the
   1000/1000 pings, 0 bus errors, ECR 0.
   **Since 2026-10-18 81.25 %** (`samplePointPermille = 812`, 13 of 16 tq, expected NBTP 0x04000B02 = 1+12+3 tq, SJW
   3): chip_atsam_common's `bitTiming()` now refuses NTSEG2 0 and 1 (C21 errata DS80000740T 1.6.14 plus a quantum of
-  margin), and 87.5 % at 8 MHz is NTSEG2 1. The candleLight still samples at 87.5 %. `can_ping.py` re-run owed
-  (plans/refactor_analysis/sam_board_runs.md).
+  margin), and 87.5 % at 8 MHz is NTSEG2 1. The candleLight still samples at 87.5 %. Re-run 2026-12-29 (sanitize):
+  5000/5000, 0.45 / 0.68 / 1.85 ms, NBTP as expected, ECR 0, 0 bus errors on `can0`, 0 UB. `can0` stood at ERROR-WARNING
+  before the first ping and went ERROR-ACTIVE with the traffic.
+- **J3 pin 4 is +12 V: never 1:1 to psu302's X5**, whose pin 4 takes 5 V (2026-12-29, psu302/CLAUDE.md "The board").
+  The panel's CAN also runs with 5.0 V there (same day, ~24 mA more on the shared feed; LEDs not looked at): panel + psu302
+  (09_can) + candleLight on one bus, 1000/1000 each. 09_can echoes every id + 1, so a 0x7F0 gives 2x 0x7F1 (both
+  boards) and 1x 0x7F2 (psu302 echoing the panel's answer); only one 0x7F1 = one board is missing.
 - **U3 to order: PCA9956BTWY** (= PCA9956BTW, HTSSOP-38, Y = reel packing; status Active). Looked up 2026-10-03: LCSC
   C2678558 $2.08 at 10+ (5070 in stock), DigiKey $3.57 at 10, Farnell/Mouser ~$2.5-2.8 at 10 (~15 000 in stock each).
   Shipping to DE: Farnell 11.99 EUR under 75, DigiKey 18 EUR under 50, Mouser free from 75, LCSC ~5-10 USD standard
